@@ -1,0 +1,200 @@
+---
+title: The "return" keyword
+---
+
+# The return keyword
+
+Use `return` to specify the value that the function should produce as a final
+result. When the interpreter reaches a `return` statement, the function that
+contains that statement immediately ends, and the specified value is returned to
+the context where the function was called:
+
+```javascript
+const myFunction = function() {
+   return 2 + 2;
+}
+
+myFunction();
+```
+
+```bash
+4
+```
+
+A function that returns a value can be effectively treated as the data it
+contains, similar to a variable:
+
+```javascript
+const myFunction = function() {
+   return 2 + 2;
+}
+
+myFunction() + myFunction();
+```
+
+```bash
+8
+```
+
+A `return` statement without an expression ends the function and returns
+`undefined`:
+
+```javascript
+const myFunction = function() {
+   return;
+}
+
+myFunction();
+```
+
+```bash
+undefined
+```
+
+Because the `return` keyword signals the end of a function, any code that
+follows an encountered `return` isn't executed:
+
+```javascript
+const myFunction = function() {
+   return true;
+   console.log( "This is a string." );
+}
+
+myFunction();
+```
+
+```bash
+true
+```
+
+Additionally, code following an encountered `return` statement might result in a
+warning (but not an error) in some browsers' development consoles:
+
+```javascript
+const myFunction = function() {
+   return true;
+   console.log( "This is a string." );
+}
+```
+
+```bash
+unreachable code after return statement
+```
+
+```javascript
+myFunction();
+```
+
+```bash
+true
+```
+
+Again, this only applies to a `return` statement encountered during the
+execution of the function, not any code that follows a `return` statement sequentially:
+
+```javascript
+const myFunction = function( myParameter ) {
+   if( myParameter === undefined ) {
+    return "This is the result.";
+   }
+   return "This is the alternate result.";
+}
+
+myFunction();
+```
+
+```bash
+"This is the result."
+```
+
+```javascript
+myFunction( true );
+```
+
+```bash
+"This is the alternate result."
+```
+
+"Short circuiting" a function using an early `return` can allow for more concise
+code than a single `return` statement at the end of a function. For example, the
+following function determines whether a passed value is a string containing five
+or more characters. If the passed value isn't a string literal, the code that
+counts the characters is unnecessary, and the function can return a `false`
+result immediately:
+
+```javascript
+function myFunction( myString ) {
+   if( typeof myString !== "string" ) {
+    return false;
+   }
+   if( myString.length >= 5 ) {
+    return true;
+   } else {
+    return false;
+   }
+}
+
+myFunction( 100 );
+```
+
+```bash
+false
+```
+
+```javascript
+myFunction( "St" );
+```
+
+```bash
+false
+```
+
+```javascript
+myFunction( "String." );
+```
+
+```bash
+true
+```
+
+[Arrow function expressions](https://web.dev/learn/javascript/functions/function-expressions#arrow-functions)
+are unique in that the `return` keyword is implied when an arrow function body
+contains a single expression and no block syntax:
+
+```javascript
+const myFunction = () => 2 + 2;
+
+myFunction();
+```
+
+```bash
+4
+```
+
+If you use block syntax to define the arrow function body, an explicit `return`
+is required, even if the function body only contains a single expression:
+
+```javascript
+const myFunction = () => { 2 + 2 };
+
+myFunction();
+```
+
+```bash
+undefined
+```
+
+```javascript
+const myFunction = () => { return 2 + 2 };
+
+myFunction();
+```
+
+```bash
+4
+```
+
+## Check your understanding
+
+What is `return` used for?
+Specifying the final result of a function. Returning the code to the start of the function.

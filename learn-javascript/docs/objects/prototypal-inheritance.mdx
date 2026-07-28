@@ -1,0 +1,171 @@
+# Prototypal inheritance
+
+Like [other data types](https://web.dev/learn/javascript/appendix#prototyal-inheritance), an
+object inherits properties and methods from a built-in `Object` prototype,
+meaning the resulting object contains both the properties you've defined and a
+prototype property containing the methods inherited from the prototype:
+
+```javascript
+let myObject = {
+    'booleanValue' : true
+};
+
+myObject;
+```
+
+```bash
+Object { booleanValue: true }
+    booleanValue: true
+    [[prototype]]: Object { ... }
+            __defineGetter__: function __defineGetter__()
+            __defineSetter__: function __defineSetter__()
+            __lookupGetter__: function __lookupGetter__()
+            __lookupSetter__: function __lookupSetter__()
+            __proto__: ...
+                constructor: function Object()
+                hasOwnProperty: function hasOwnProperty()
+                isPrototypeOf: function isPrototypeOf()
+                propertyIsEnumerable: function propertyIsEnumerable()
+                toLocaleString: function toLocaleString()
+                toString: function toString()
+                valueOf: function valueOf()
+                <get __proto__()>: function __proto__()
+                <set __proto__()>: function __proto__()
+```
+Prototype properties aren't intended to be accessed directly by property key. As
+you might notice in the previous example, this is implied by the `[[prototype]]`
+or `<prototype>` notation used in browsers' developer consoles and sources of
+documentation for the prototype's property key:
+
+```javascript
+// Chrome:
+let emptyObject = {};
+
+emptyObject;
+```
+
+```bash
+{}
+  [[prototype]]: Object
+```
+
+```javascript
+// Firefox:
+let emptyObject = {};
+
+emptyObject;
+```
+
+```bash
+Object {  }
+  <prototype>: Object { ... }
+```
+Though all common browsers use `__proto__` as a de facto standard, this isn't
+formally standardized and should be avoided in production code.
+
+```javascript
+let emptyObject = {};
+
+emptyObject.__proto__;
+```
+
+```bash
+Object { ... }
+    __defineGetter__: function __defineGetter__()
+    __defineSetter__: function __defineSetter__()
+    __lookupGetter__: function __lookupGetter__()
+    __lookupSetter__: function __lookupSetter__()
+    __proto__:
+        constructor: function Object()
+        hasOwnProperty: function hasOwnProperty()
+        isPrototypeOf: function isPrototypeOf()
+        propertyIsEnumerable: function propertyIsEnumerable()
+        toLocaleString: function toLocaleString()
+        toString: function toString()
+        valueOf: function valueOf()
+        <get __proto__()>: function __proto__()
+        <set __proto__()>: function __proto__()
+```
+Instead, you can directly access and modify the `[[Prototype]]` of an object
+using the built-in `Object.getPrototypeOf()` and `Object.setPrototypeOf()`
+methods:
+
+```javascript
+let myObj = { "value" : 5 };
+let protoParent = { "protoValue" : true };
+
+myObj;
+Object { value: 5 }
+    value: 5
+    <prototype>: Object { ... }
+
+Object.getPrototypeOf( myObj );
+```
+
+```bash
+Object { ... }
+    __defineGetter__: function __defineGetter__()
+    __defineSetter__: function __defineSetter__()
+    __lookupGetter__: function __lookupGetter__()
+    __lookupSetter__: function __lookupSetter__()
+    __proto__:
+    constructor: function Object()
+    hasOwnProperty: function hasOwnProperty()
+    isPrototypeOf: function isPrototypeOf()
+    propertyIsEnumerable: function propertyIsEnumerable()
+    toLocaleString: function toLocaleString()
+    toString: function toString()
+    valueOf: function valueOf()
+    <get __proto__()>: function __proto__()
+    <set __proto__()>: function __proto__()
+```
+
+```javascript
+Object.setPrototypeOf( myObj, protoParent );
+```
+
+```bash
+Object { value: 5 }
+    value: 5
+    <prototype>: Object { protoValue: true }
+```
+To differentiate between inherited properties and author-defined properties, the
+latter is typically called the object's "own properties."
+
+The built-in `Object.hasOwn()` method returns `true` if the specified property
+is a direct property of the object, and `false` if the property is inherited or
+doesn't exist. Whenever possible, use [`Object.hasOwn()`](https://caniuse.com/mdn-javascript_builtins_object_hasown)
+instead of the inherited `hasOwnProperty()`method, which doesn't support
+[`Object.create()`](https://web.dev/learn/javascript/objects/property-descriptors).
+
+```javascript
+let myObject = {
+    'myValue' : 100
+};
+
+Object.hasOwn( myObject, 'myValue' );
+```
+
+```bash
+true
+```
+
+```javascript
+myObject.__proto__; // The Object prototype inherited by `myObject` is present:
+```
+
+```bash
+Object { ... }
+```
+
+```javascript
+Object.hasOwn( myObject, '__proto__' ); // The Object prototype inherited by `myObject` is not an "own property:"
+```
+
+```bash
+false
+```
+## Check your understanding
+
+Why should you avoid using `__proto__`?
+It isn't standardized. It isn't supported by many browsers. It will confuse future maintainers of your code.

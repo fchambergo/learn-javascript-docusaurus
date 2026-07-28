@@ -1,0 +1,301 @@
+# Classes
+
+ES6 introduced the concept of "classes" in JavaScript, which differs from
+classes in other programming languages. Here, classes are special functions that
+serve as templates for creating objects that already contain data, properties
+associated with that data, and methods related to the manipulation of that data.
+These objects, properties, and methods are collectively called "members" of the
+class.
+
+To define a class, use the `class` keyword. Following best practice and the
+convention established by JavaScript's built-in constructor functions, begin any
+identifier of a class with a capital letter:
+
+```javascript
+class MyClass {}
+```
+Classes are intended to provide more accessible ways to work with advanced
+features of prototypes and constructor functions:
+
+```javascript
+class MyClass {}
+
+typeof MyClass;
+```
+
+```bash
+"function"
+```
+Because classes were partly added to make working with advanced JavaScript
+features easier and more appealing, they're sometimes referred to as
+["syntactic sugar"](https://en.wikipedia.org/wiki/Syntactic_sugar). However,
+classes do more than just provide useful shorthand for working with
+[prototypal inheritance](https://web.dev/learn/javascript/appendix#prototypal-inheritance).
+Introducing class syntax created opportunities to address longstanding design
+issues in JavaScript without introducing backwards compatibility issues. As one
+example, all code inside the body of a class is always evaluated in
+[strict mode](https://web.dev/learn/javascript/appendix#strict-mode).
+
+To create an instance of a class, use the `new` operator.
+
+```javascript
+class MyClass {}
+
+const myClassInstance = new MyClass();
+
+myClassInstance;
+```
+
+```bash
+Object { }
+```
+Functions defined inside the body of a class are exposed as methods of each
+instance of that class.
+
+```javascript
+class MyClass {
+    classMethod() {
+        console.log( "My class method." );
+    }
+}
+
+const myClassInstance = new MyClass();
+
+myClassInstance.classMethod();
+```
+
+```bash
+"My class method."
+```
+A method defined within a class becomes a method on the prototype of the
+resulting instance. Because of the nature of the
+[prototype chain](https://web.dev/learn/javascript/objects/property-descriptors), you can call
+these methods directly on the resulting object:
+
+```javascript
+class MyClass {
+  classMethod() {
+    console.log( "My class method." );
+  }
+}
+
+const myClassInstance = new MyClass( "A string." );
+
+myClassInstance;
+```
+
+```bash
+Object { }
+    <prototype>: Object { ... }
+        classMethod: function classMethod()
+        constructor: class MyClass { constructor(myPassedValue) }
+        <prototype>: Object { ... }
+```
+
+```javascript
+myClassInstance.classMethod();
+```
+
+```bash
+"My class method."
+```
+Creating an instance of a class calls a special `constructor()` method that
+performs any necessary "setup" for the newly-created instance and initializes
+any properties associated with it. Any arguments passed to the class when the
+instance is created are available to the `constructor()` method:
+
+```javascript
+class MyClass {
+  constructor( myPassedValue ) {
+    console.log( myPassedValue );
+  }
+}
+
+const myClassInstance = new MyClass( "A string." );
+```
+
+```bash
+"A string."
+```
+Within the body of a class, the value of `this` refers to the instance itself,
+with any properties defined on `this` exposed as properties of each instance of
+that class:
+
+```javascript
+class MyClass {
+  constructor( myPassedValue ) {
+    this.instanceProperty = myPassedValue;
+  }
+}
+
+const myClassInstance = new MyClass( "A string." );
+
+myClassInstance;
+```
+
+```bash
+Object { instanceProperty: "A string." }
+```
+These properties are also available to all methods within the body of the class:
+
+```javascript
+class MyClass {
+  constructor( myPassedValue ) {
+    this.instanceProp = myPassedValue;
+  }
+  myMethod() {
+    console.log( this.instanceProp );
+  }
+}
+
+const myClassInstance = new MyClass( "A string." );
+
+myClassInstance.myMethod();
+```
+
+```bash
+"A string."
+```
+If you don't define a `constructor()` for your class, the JavaScript engine
+assumes an empty "default" `constructor`. Each class can only have one special
+method named `constructor()`:
+
+```javascript
+class MyClass {
+  constructor() {}
+  constructor() {}
+}
+```
+
+```bash
+Uncaught SyntaxError: A class may only have one constructor
+```
+You can define a class using either a *class declaration* or a
+*class expression* . The previous examples have all been class declarations,
+which require names to be invoked using `new`. Class expressions can be named or
+left unnamed to create an "anonymous" class.
+
+```javascript
+let ClassExpression = class {
+    constructor() {}
+};
+
+ClassExpression;
+```
+
+```bash
+class  {}
+```
+One thing you can use anonymous class expressions for is functions that
+construct classes "on the fly:"
+
+```javascript
+function classMaker() {
+  return class {
+    constructor() {}
+  };
+}
+
+let MyVariable = classMaker();
+
+MyVariable;
+```
+
+```bash
+class  {}
+```
+Redeclaring a class using a class declaration causes a syntax error:
+
+
+```javascript
+class MyClass {
+    constructor( ) {
+        console.log( "My class." );
+    }
+};
+
+class MyClass {
+    constructor() {
+        console.log( "My new class." );
+    }
+};
+```
+
+```bash
+Uncaught SyntaxError: redeclaration of class MyClass
+```
+However, class expressions let you redefine a class:
+
+```javascript
+let ClassExpression = class MyClass { };
+
+ClassExpression = class MyOtherClass {
+    constructor( myString ) {
+        this.myProp = myString;
+    }
+};
+
+new ClassExpression( "String." );
+```
+
+```bash
+MyOtherClass {myProp: 'String.'}
+```
+You can't invoke a named class expression by name the way you can a class
+declaration. However, a class expression's assigned name is available as a
+property of the created instance, mostly to make debugging easier:
+
+```javascript
+let MyVariable = class MyClass {};
+
+MyClass;
+```
+
+```bash
+Uncaught ReferenceError: MyClass is not defined
+```
+
+```javascript
+MyVariable;
+```
+
+```bash
+class MyClass {}
+```
+
+```javascript
+MyVariable.name;
+```
+
+```bash
+"MyClass"
+```
+When you initialize a variable using a class expression, the
+[hoisting rules](https://web.dev/learn/javascript/data-types/variable#hoisting) of
+that variable are followed as expected. Class declarations follow the
+[same "temporal dead zone" rules as `let` and `const`](https://web.dev/learn/javascript/data-types/variable#hoisting),
+and behave as if they haven't been hoisted to the top of their current scope,
+meaning that invoking a class before the class declaration causes an error:
+
+```javascript
+{
+    let myVar = new MyClass( "Property string." );
+
+    class MyClass {
+        myProp;
+
+        constructor( myString ) {
+            this.myProp = myString;
+        }
+    };
+};
+```
+
+```bash
+Uncaught ReferenceError: Cannot access 'MyClass' before initialization
+```
+## Check your understanding
+
+Which of the following correctly defines a class?
+`class MyClass {}` `myClass = class {}` `new class()` How many `constructor()` methods can a class have?
+One None Unlimited

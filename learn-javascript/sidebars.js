@@ -21,13 +21,69 @@ const sidebars = {
   // But you can create a sidebar manually
 
   tutorialSidebar: [
-    'intro',
     'introduction-to-javascript',
     {
-      type: 'category',
-      label: 'Tutorial',
-      items: ['tutorial-basics/create-a-document'],
+      type: "category",
+      label: "Data types and structures",
+      items: [
+        'data-types-and-structures/data-types-and-structures',
+        'data-types-and-structures/numbers',
+        'data-types-and-structures/strings',
+        'data-types-and-structures/booleans',
+        'data-types-and-structures/null-and-undefined-values',
+        'data-types-and-structures/bigint',
+        'data-types-and-structures/symbols',
+        'data-types-and-structures/variables'
+      ]
     },
+    {
+      type: "category",
+      label: "Comparison operators and control flow",
+      items: [
+        'comparison-operators-and-control-flow/comparison-operators',
+        'comparison-operators-and-control-flow/control-flow'
+      ]
+    },
+    {
+      type: "category",
+      label: "Functions",
+      items: [
+        'functions/introduction-to-functions',
+        'functions/function-expressions',
+        'functions/the-new-keyword',
+        'functions/the-return-keyword',
+        'functions/the-this-keyword'
+      ]
+    },
+    {
+      type: "category",
+      label: "Objects",
+      items: [
+        'objects/introduction-to-objects',
+        'objects/property-accessors',
+        'objects/prototypal-inheritance',
+        'objects/property-descriptors',
+      ]
+    },
+    {
+      type: "category",
+      label: "Collections",
+      items: [
+        'collections/indexed-collections',
+        'collections/keyed-collections'
+      ]
+    },
+    {
+      type: "category",
+      label: "Classes",
+      items: [
+        'classes/introduction-to-classes',
+        'classes/extend-classes',
+        'classes/class-fields-and-methods',
+        'classes/static-initialization-blocks'
+      ]
+    },
+    'appendix'
   ],
 };
 

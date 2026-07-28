@@ -1,0 +1,127 @@
+---
+title: The "new" keyword
+---
+
+# The new keyword
+
+Calling a function with `new` creates a new object using the called function as
+the "constructor" for that object:
+
+```javascript
+function MyFunction() {}
+const myObject = new MyFunction();
+
+typeof myObject;
+```
+
+```bash
+"object"`
+```
+
+This lets a "constructor function" provide a template for the creation of
+objects that follow the same structural pattern:
+
+```javascript
+function MyFunction() {
+  this.myProperty = true;
+}
+const myObject = new MyFunction();
+
+myObject.myProperty;
+```
+
+```bash
+true
+```
+
+The value of [`this`](https://web.dev/learn/javascript/functions/this) within a constructor
+function refers to the object being created, letting the object be populated
+with properties and methods at the time of creation. This allows for the
+creation of objects that contain data values and any methods needed to act on
+that data as a single portable unit, a concept called "encapsulation":
+
+```javascript
+function MyFunction( myArgument ) {
+    this.myValue = myArgument;
+    this.doubleMyValue = () => myArgument * 2;
+}
+const myObject = new MyFunction( 10 );
+
+myObject.myValue;
+```
+
+```bash
+10
+```
+
+```javascript
+myObject.doubleMyValue();
+```
+
+```bash
+20
+```
+
+[`this`](https://web.dev/learn/javascript/functions/this) refers to the current execution
+context of a function, meaning that a constructor function follows the same
+rules for the value of `this` as any other function. For example, a function
+intended as a constructor uses [global binding](https://web.dev/learn/javascript/functions/this#global-binding)
+for the value of `this` when invoked independently:
+
+```javascript
+function MyFunction() {
+    console.log( this  );
+}
+const myObject = new MyFunction();
+```
+
+```bash
+MyFunction { }
+```
+
+```javascript
+MyFunction(); // Global `this` binding outside of strict mode is `globalThis`
+```
+
+```bash
+Window { ... }
+```
+
+```javascript
+(function() {
+    "use strict";
+    function MyFunction() {
+            console.log( this );
+    }
+    MyFunction();  // Global `this` binding inside of strict mode is `undefined`
+}());
+```
+
+```bash
+undefined
+```
+
+It's conventional to capitalize the first character of a constructor function's
+identifier, following the naming pattern established by JavaScript's built-in
+factory functions. Though you may sometimes see the terms used interchangeably,
+constructor functions---functions intended to act on a newly-constructed
+object when invoked with the `new` keyword---differ from "factory
+functions," which *explicitly* [`return`](https://web.dev/learn/javascript/functions/return) an
+object when invoked normally:
+
+```javascript
+function myFunction( myArgument = false ) {
+  return { "myProperty" : myArgument };
+}
+const myObject = myFunction( true );
+
+myObject;
+```
+
+```bash
+Object { myProperty: true }
+```
+
+Though the underlying principles are the same, the use cases for custom
+constructor functions are better served by the more fully-featured
+[Class](https://web.dev/learn/javascript/classes) syntax introduced in ES6.
