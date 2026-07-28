@@ -11,7 +11,7 @@ import {themes as prismThemes} from 'prism-react-renderer';
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Learn JavaScript',
-  tagline: 'Content from web.dev',
+  tagline: 'An in-depth course on the basics of JavaScript.',
   favicon: 'img/favicon.ico',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -93,58 +93,34 @@ const config = {
             type: 'docSidebar',
             sidebarId: 'tutorialSidebar',
             position: 'left',
-            label: 'Tutorial',
-          },
-          {to: '/blog', label: 'Blog', position: 'left'},
-          {
-            href: 'https://github.com/facebook/docusaurus',
-            label: 'GitHub',
-            position: 'right',
-          },
+            label: 'JavaScript',
+          }
         ],
       },
       footer: {
         style: 'dark',
         links: [
           {
-            title: 'Docs',
+            title: 'Related Content',
             items: [
               {
-                label: 'Tutorial',
-                to: '/docs/intro',
+                label: 'Chrome for Developers',
+                href: 'https://developer.chrome.com/',
               },
+              {
+                label: 'Chromium updates',
+                href: 'https://blog.google/chromium/',
+              },
+              {
+                label: 'Case studies',
+                href: 'https://web.dev/case-studies',
+              },
+              {
+                label: 'Podcasts & shows',
+                href: 'https://web.dev/shows',
+              }
             ],
-          },
-          {
-            title: 'Community',
-            items: [
-              {
-                label: 'Stack Overflow',
-                href: 'https://stackoverflow.com/questions/tagged/docusaurus',
-              },
-              {
-                label: 'Discord',
-                href: 'https://discordapp.com/invite/docusaurus',
-              },
-              {
-                label: 'X',
-                href: 'https://x.com/docusaurus',
-              },
-            ],
-          },
-          {
-            title: 'More',
-            items: [
-              {
-                label: 'Blog',
-                to: '/blog',
-              },
-              {
-                label: 'GitHub',
-                href: 'https://github.com/facebook/docusaurus',
-              },
-            ],
-          },
+          }
         ],
         copyright: `Copyright © ${new Date().getFullYear()} Learn JavaScript, Inc. Built with Docusaurus.`,
       },
