@@ -298,16 +298,3 @@ a value referenced by a WeakSet exist, that value becomes eligible for
 This allows for use cases such as aggregating a single, iterable collection of
 related objects. If no other references exist to an Object referenced by the
 WeakSet, the associated element is also removed from the WeakSet.
-
-## Check your understanding
-
-Given the following:
-
-```javascript
-        const myMap = new Map([ [ "myKey", "My string" ] ]);
-        myMap.set( "myKey", 100 );
-      
-```
-
-What does `myMap` return?
-`100` `"My string"` `undefined`
