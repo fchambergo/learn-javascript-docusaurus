@@ -1,0 +1,166 @@
+{
+  "articles": [
+    {
+      "id": 1,
+      "title": "Introduction to JavaScript",
+      "description": "A brief history of JavaScript and an overview of its basic rules.",
+      "link": "/docs/introduction-to-javascript"
+    },
+    {
+      "id": 2,
+      "title": "Data types and structures",
+      "description": "The basic \"primitive\" data types of JavaScript.",
+      "link": "/docs/data-types-and-structures/data-types-and-structures"
+    },
+    {
+      "id": 3,
+      "title": "Numbers",
+      "description": "Learn how to use JavaScript's number data type.",
+      "link": "/docs/data-types-and-structures/numbers"
+    },
+    {
+      "id": 4,
+      "title": "Strings",
+      "description": "Learn how to use JavaScript's string data type.",
+      "link": "/docs/data-types-and-structures/strings"
+    },
+    {
+      "id": 5,
+      "title": "Booleans",
+      "description": "Learn how to use JavaScript's boolean data type.",
+      "link": "/docs/data-types-and-structures/booleans"
+    },
+    {
+      "id": 6,
+      "title": "Null and undefined values",
+      "description": "Learn how to use JavaScript null and undefined values.",
+      "link": "/docs/data-types-and-structures/null-and-undefined-values"
+    },
+    {
+      "id": 7,
+      "title": "BigInt",
+      "description": "Learn how to use JavaScript's BigInt data type.",
+      "link": "/docs/data-types-and-structures/bigint"
+    },
+    {
+      "id": 8,
+      "title": "Symbols",
+      "description": "Learn how to use JavaScript's symbol data type.",
+      "link": "/docs/data-types-and-structures/symbols"
+    },
+    {
+      "id": 9,
+      "title": "Variables",
+      "description": "Learn how to use JavaScript variables.",
+      "link": "/docs/data-types-and-structures/variables"
+    },
+    {
+      "id": 10,
+      "title": "Comparison operators",
+      "description": "Learn how to use comparison operators.",
+      "link": "/docs/comparison-operators-and-control-flow/comparison-operators"
+    },
+    {
+      "id": 11,
+      "title": "Control flow",
+      "description": "Learn about JavaScript's control flow.",
+      "link": "/docs/comparison-operators-and-control-flow/control-flow"
+    },
+    {
+      "id": 12,
+      "title": "Introduction to functions",
+      "description": "An introduction to JavaScript functions.",
+      "link": "/docs/functions/introduction-to-functions"
+    },
+    {
+      "id": 13,
+      "title": "Function expressions",
+      "description": "An introduction to JavaScript function expressions.",
+      "link": "/docs/functions/function-expressions"
+    },
+    {
+      "id": 14,
+      "title": "The 'new' keyword",
+      "description": "Call functions using the `new` keyword to create objects.",
+      "link": "/docs/functions/the-new-keyword"
+    },
+    {
+      "id": 15,
+      "title": "The 'return' keyword",
+      "description": "Use the `return` keyword to get more out of your functions.",
+      "link": "/docs/functions/the-return-keyword"
+    },
+    {
+      "id": 16,
+      "title": "The 'this' keyword",
+      "description": "Use the `this` keyword to work with the context your function executes in.",
+      "link": "/docs/functions/the-this-keyword"
+    },
+    {
+      "id": 17,
+      "title": "Introduction to objects",
+      "description": "Introduction to JavaScript objects.",
+      "link": "/docs/objects/introduction-to-objects"
+    },
+    {
+      "id": 18,
+      "title": "Property accessors",
+      "description": "Learn how to set, alter, and access the properties of an object.",
+      "link": "/docs/objects/property-accessors"
+    },
+    {
+      "id": 19,
+      "title": "Prototypal inheritance",
+      "description": "JavaScript objects and prototypal inheritance.",
+      "link": "/docs/objects/prototypal-inheritance"
+    },
+    {
+      "id": 20,
+      "title": "Property descriptors",
+      "description": "Use property descriptors to configure your JavaScript objects.",
+      "link": "/docs/objects/property-descriptors"
+    },
+    {
+      "id": 21,
+      "title": "Indexed collections",
+      "description": "Learn how to use indexed collections such as arrays.",
+      "link": "/docs/collections/indexed-collections"
+    },
+    {
+      "id": 22,
+      "title": "Keyed collections",
+      "description": "Learn how to use keyed collections such as maps and sets.",
+      "link": "/docs/collections/keyed-collections"
+    },
+    {
+      "id": 23,
+      "title": "Introduction to classes",
+      "description": "Learn how to use classes in JavaScript.",
+      "link": "/docs/classes/introduction-to-classes"
+    },
+    {
+      "id": 24,
+      "title": "Extend classes",
+      "description": "The `extends` keyword lets you create subclasses of existing classes.",
+      "link": "/docs/classes/extend-classes"
+    },
+    {
+      "id": 25,
+      "title": "Class fields and methods",
+      "description": "Use class fields and methods to add properties to your classes.",
+      "link": "/docs/classes/class-fields-and-methods"
+    },
+    {
+      "id": 26,
+      "title": "Static initialization blocks",
+      "description": "Use static initialization blocks to set or alter static fields.",
+      "link": "/docs/classes/static-initialization-blocks"
+    },
+    {
+      "id": 27,
+      "title": "Appendix",
+      "description": "Additional information that might be helpful on your JavaScript journey.",
+      "link": "/docs/appendix"
+    }
+  ]
+}

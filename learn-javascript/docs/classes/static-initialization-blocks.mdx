@@ -1,0 +1,92 @@
+# Static initialization blocks are a very new JavaScript feature, standardized in
+ECMAScript 2022 and only supported in
+[modern browsers](https://caniuse.com/mdn-javascript_classes_static_initialization_blocks).
+Static initialization blocks let you set the value of static fields dynamically,
+using logic that spans multiple statements.
+
+To create a static initialization block, use the `static` keyword followed by a
+[block statement](https://web.dev/learn/javascript/introduction#block-statements) in curly
+brackets (`{}`):
+
+```javascript
+class MyClass {
+  static {}
+}
+```
+This pattern lets you initialize or alter static fields declared in the body of
+the class:
+
+```javascript
+class MyClass {
+  static firstProperty = 'First property.';
+  static secondProperty;
+  static {
+    this.secondProperty = 'Second property.';
+  }
+}
+
+MyClass.secondProperty;
+"Second property."
+```
+These statements are evaluated at the time a class is first *initialized* , that
+is, when the JavaScript engine first evaluates it, not when an instance of a
+class is created, as with `constructor()`:
+
+```javascript
+class MyClass {
+    static {
+        console.log( "Static initialization block." );
+    }
+    constructor() {
+        console.log( "Constructor." );
+    }
+}
+```
+
+```bash
+"Static initialization block."
+```
+
+```javascript
+const myClassInstance = new MyClass();
+```
+
+```bash
+"Constructor."
+```
+A class can contain multiple static initialization blocks, and those blocks are
+evaluated in the order they're declared, alongside any other static fields and
+methods. This means that only the fields declared before a static initialization
+block are available in that block:
+
+```javascript
+class MyClass {
+  static myNewField;
+  static {
+    this.myNewField = this.myField;
+  }
+  static myField = "My value.";
+};
+
+MyClass.myNewField;
+```
+
+```bash
+undefined
+```
+
+```javascript
+class MyCorrectedClass {
+  static myNewField;
+  static myField = "My value.";
+  static {
+    this.myNewField = this.myField;
+  }
+};
+
+MyCorrectedClass.myNewField;
+```
+
+```bash
+"My value."
+```
